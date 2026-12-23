@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="284" viewBox="0 0 1200 284" role="img" aria-label="Arthur Moors, web, applied AI and tooling">
+  <rect width="1200" height="260" rx="14" fill="#f6f8fa"/>
+  <g stroke="#e4e8ec" stroke-width="1.5" fill="none">
+    <path d="M860 0V260M940 0V260M1020 0V260M1100 0V260M780 50H1200M780 130H1200M780 210H1200"/>
+  </g>
+  <rect x="942" y="52" width="76" height="76" fill="#3B82F6"/>
+  <rect x="1022" y="132" width="76" height="76" fill="#3B82F6" opacity=".35"/>
+  <text x="64" y="136" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5" fill="#1f2328">Arthur Moors</text>
+  <text x="66" y="184" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" fill="#59636e">Web, applied AI and tooling</text>
+</svg>

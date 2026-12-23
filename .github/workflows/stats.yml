@@ -1,0 +1,35 @@
+name: Profile stats
+
+on:
+  schedule:
+    - cron: "17 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw the cards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/stats.py "$GITHUB_REPOSITORY_OWNER" "$RUNNER_TEMP/cards"
+      - name: Publish to the output branch
+        run: |
+          git fetch --depth=1 origin output
+          git worktree add "$RUNNER_TEMP/output" FETCH_HEAD
+          cp "$RUNNER_TEMP"/cards/*.svg "$RUNNER_TEMP/output/"
+          cd "$RUNNER_TEMP/output"
+          git add stats-dark.svg stats-light.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: update stats"
+          git push origin HEAD:output
